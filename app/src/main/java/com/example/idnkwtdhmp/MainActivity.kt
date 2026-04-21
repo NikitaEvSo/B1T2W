@@ -20,12 +20,43 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val model = mainViewModel(application)
-        model.allCategory += Category(
-            title = "TEST1", categoryTypes = mutableListOf(
+        model.allCategory += listOf(Category(
+            title = "💪 Здоровье", categoryTypes = mutableListOf(
                 CategoryType(
-                    subtitle = "test", description = "just test", prompt = "Empty Prompt"
+                    subtitle = "Йога",
+                    description = "Йога - это отличный способ улучшить своё здоровье и настроение!",
+                    prompt = "Empty Prompt",
+                    colorGradientStart = "#2F5AA8",
+                    colorGradientEnd = "#3B6ED4"
+                ), CategoryType(
+                    subtitle = "Врач",
+                    description = "Йога - это отличный способ улучшить своё здоровье и настроение!",
+                    prompt = "Empty Prompt2",
+                    colorGradientStart = "#1FA187",
+                    colorGradientEnd = "#2EC4A6"
                 )
             )
+        ),
+        Category(
+            title = "🔬 Science", categoryTypes = mutableListOf(
+                CategoryType(
+                    subtitle = "Тренер",
+                    description = "Йога - это отличный способ улучшить своё здоровье и настроение!",
+                    prompt = "Empty Prompt",
+                    colorGradientStart = "#D97706",
+                    colorGradientEnd = "#F59E0B"
+
+                ),
+                CategoryType(
+                    subtitle = "Рецепты",
+                    description = "Йога - это отличный способ улучшить своё здоровье и настроение!",
+                    prompt = "Empty Prompt2",
+                    colorGradientStart = "#7C3AED",
+                    colorGradientEnd = "#A855F7"
+
+                )
+            )
+        )
         )
         enableEdgeToEdge()
         setContent {

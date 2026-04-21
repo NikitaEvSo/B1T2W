@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AcUnit
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -88,7 +89,7 @@ fun ChatScreen(model: mainViewModel) {
                         chatField = ""
 
 
-                    }) { Icon(Icons.Outlined.Send, null) }
+                    }) { Icon(Icons.Outlined.Send, null, tint = Color.Green) }
                 })
         }
     }) { paddingValues ->
@@ -99,34 +100,40 @@ fun ChatScreen(model: mainViewModel) {
         ) {
             if (model.curHistory != null) {
                 items(model.allHistory[model.curHistory!!].ChatHistory) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .background(
-                                if (it.sender == Sender.User) Color(
-                                    0, 0, 0, 23
-                                ) else Color(
-                                    64, 154, 68, 119
-                                )
-                            )
-                            .padding(10.dp)
-                    ) {
-                        Icon(Icons.Default.AccountCircle, null)
-                        Column {
-                            Text(it.message)
-                            if (it.sender == Sender.Bot) {
-                                Button(
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = Color(217, 229, 220, 122),
-                                        contentColor = Color(255, 255, 255, 230)
-                                    ), onClick = {}) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.Outlined.Share, null, tint = Color.Green)
-                                        Text("Копировать")
-                                    }
-                                }
-                            }
-                        }
+                    ChatMessage(it)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatMessage(message: Message) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(
+                if (message.sender == Sender.User) Color(
+                    0, 0, 0, 23
+                ) else Color(
+                    64, 154, 68, 119
+                )
+            )
+            .padding(10.dp)
+    ) {
+        if (message.sender== Sender.User){Icon(Icons.Default.AccountCircle, null)}
+        else Icon(Icons.Default.AcUnit, null, tint = Color(9, 211, 9, 255))
+        Column {
+            Text(message.message)
+            if (message.sender == Sender.Bot) {
+                Button(
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(217, 229, 220, 122),
+                        contentColor = Color(255, 255, 255, 230)
+                    ), onClick = {}) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.Share, null, tint = Color.Green)
+                        Text("Копировать")
                     }
                 }
             }

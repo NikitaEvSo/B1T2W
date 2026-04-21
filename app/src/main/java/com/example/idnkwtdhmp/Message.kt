@@ -13,7 +13,7 @@ data class Message(
 data class History(
     var message: Message = Message(),
     var lastResponse: Message =Message(),
-    var data : String ="0,0,10:10",
+    var data : String ="0.0.0 10:10",
     var ChatHistory : MutableList<Message> = mutableListOf()
 )
 data class Category(
@@ -23,6 +23,8 @@ data class Category(
 data class CategoryType(
     val subtitle: String,
     val description: String,
-    val prompt: String
+    val prompt: String,
+    val colorGradientStart: String = "#0000FF",
+    val colorGradientEnd: String="#0000FF"
 )
 

@@ -25,7 +25,10 @@ class mainViewModel(application: Application) : AndroidViewModel(application = a
     var curHistory by mutableStateOf<Int?>(null)
 
     init {
+//        ClearSaves()
+//        save()
         load()
+
     }
 
     fun addHistory(history: History) {
@@ -88,5 +91,13 @@ class mainViewModel(application: Application) : AndroidViewModel(application = a
                 e.printStackTrace()
             }
         }
+    }
+
+    fun ClearSaves() {
+        val json = sharedPref.getString(DATA_KEY, null)
+        if (json != null) {
+            sharedPref.all.clear()
+        }
+
     }
 }
